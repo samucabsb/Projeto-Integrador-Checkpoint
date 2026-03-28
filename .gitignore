@@ -1,0 +1,13 @@
+node_modules
+.env
+dist
+build
+coverage
+
+# logs
+logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

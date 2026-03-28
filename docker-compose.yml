@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:14-alpine
+    container_name: checkpoint_db
+    restart: always
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_USER: checkpoint_user
+      POSTGRES_PASSWORD: checkpoint_password
+      POSTGRES_DB: checkpoint_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database:/docker-entrypoint-initdb.d
+
+  redis:
+    image: redis:6-alpine
+    container_name: checkpoint_redis
+    restart: always
+    ports:
+      - '6379:6379'
+    volumes:
+      - redisdata:/data
+
+volumes:
+  pgdata:
+  redisdata:
