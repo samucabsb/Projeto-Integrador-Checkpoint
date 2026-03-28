@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 export const createGameSchema = z.object({
   name: z.string().min(1, 'O nome do jogo é obrigatório').max(150),
+  description: z.string().max(2000).optional(),
   genre: z.string().max(100).optional(),
   release_date: z.string().optional().refine((val) => !val || !isNaN(Date.parse(val)), {
     message: "Data inválida",

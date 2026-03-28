@@ -5,20 +5,42 @@ import { ReviewTable } from '../types/database';
 export class ReviewRepository {
   async findAll(limit: number, offset: number) {
     return await db.selectFrom('review')
-      .select(['id', 'user_id', 'game_id', 'rating', 'comment', 'created_at'])
+      .innerJoin('user', 'user.id', 'review.user_id')
+      .select([
+        'review.id', 'review.user_id', 'review.game_id', 'review.rating', 'review.comment', 'review.created_at',
+        'user.username', 'user.avatar_url'
+      ])
       .limit(limit)
       .offset(offset)
-      .orderBy('created_at', 'desc')
+      .orderBy('review.created_at', 'desc')
       .execute();
   }
 
   async findByGameId(game_id: number, limit: number, offset: number) {
     return await db.selectFrom('review')
-      .select(['id', 'user_id', 'game_id', 'rating', 'comment', 'created_at'])
-      .where('game_id', '=', game_id)
+      .innerJoin('user', 'user.id', 'review.user_id')
+      .select([
+        'review.id', 'review.user_id', 'review.game_id', 'review.rating', 'review.comment', 'review.created_at',
+        'user.username', 'user.avatar_url'
+      ])
+      .where('review.game_id', '=', game_id)
       .limit(limit)
       .offset(offset)
-      .orderBy('created_at', 'desc')
+      .orderBy('review.created_at', 'desc')
+      .execute();
+  }
+
+  async findByUserId(user_id: number, limit: number, offset: number) {
+    return await db.selectFrom('review')
+      .innerJoin('game', 'game.id', 'review.game_id')
+      .select([
+        'review.id', 'review.user_id', 'review.game_id', 'review.rating', 'review.comment', 'review.created_at',
+        'game.name as game_name', 'game.image_url as game_image_url'
+      ])
+      .where('review.user_id', '=', user_id)
+      .limit(limit)
+      .offset(offset)
+      .orderBy('review.created_at', 'desc')
       .execute();
   }
 
@@ -52,3 +74,4 @@ export class ReviewRepository {
     return !!result;
   }
 }
+

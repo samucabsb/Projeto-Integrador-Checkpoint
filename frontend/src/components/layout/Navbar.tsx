@@ -1,19 +1,18 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Gamepad2, Search, LogOut, User, LayoutList } from 'lucide-react';
+import { Gamepad2, LogOut, User, Users, Shield } from 'lucide-react';
 import { Button } from '../ui/Button';
+import { useAuth } from '../../lib/useAuth';
 
 export default function Navbar() {
   const navigate = useNavigate();
+  const authUser = useAuth();
 
   const handleLogout = () => {
     localStorage.removeItem('checkpoint_access_token');
     localStorage.removeItem('checkpoint_refresh_token');
     navigate('/login');
   };
-
-  // Futuramente extraído do state global
-  const userId = 1; 
 
   return (
     <nav className="sticky top-0 z-50 w-full glass border-b border-border/50">
@@ -26,29 +25,35 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* Search */}
-        <div className="hidden md:flex flex-1 items-center max-w-md mx-8">
-          <div className="relative w-full">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground opacity-50" />
-            <input 
-              type="text" 
-              placeholder="Buscar jogos..." 
-              className="w-full h-10 bg-card/60 border border-border rounded-full pl-10 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-zinc-500"
-            />
-          </div>
-        </div>
-
         {/* Actions */}
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex items-center gap-1 sm:gap-3">
           <Link to="/games">
-            <Button variant="ghost" size="sm" className="hidden sm:flex" aria-label="Catálogo">
+            <Button variant="ghost" size="sm" className="hidden sm:flex gap-1.5" aria-label="Catálogo">
+              <Gamepad2 className="w-4 h-4" />
               Catálogo
             </Button>
           </Link>
+
+          <Link to="/users">
+            <Button variant="ghost" size="sm" className="hidden sm:flex gap-1.5" aria-label="Comunidade">
+              <Users className="w-4 h-4" />
+              Comunidade
+            </Button>
+          </Link>
           
-          <Link to={`/profile/${userId}`}>
-            <Button variant="ghost" size="icon" aria-label="Perfil">
-              <User className="w-5 h-5" />
+          {authUser?.role === 'admin' && (
+            <Link to="/admin">
+              <Button variant="ghost" size="sm" className="hidden sm:flex gap-1.5 text-amber-400 hover:text-amber-300" aria-label="Admin">
+                <Shield className="w-4 h-4" />
+                Admin
+              </Button>
+            </Link>
+          )}
+
+          <Link to={`/profile/${authUser?.id || 1}`}>
+            <Button variant="ghost" size="sm" className="gap-1.5" aria-label="Perfil">
+              <User className="w-4 h-4" />
+              <span className="hidden sm:inline">{authUser?.username || 'Perfil'}</span>
             </Button>
           </Link>
 

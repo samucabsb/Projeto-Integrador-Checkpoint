@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Gamepad2 } from 'lucide-react';
+import { Gamepad2, Eye, EyeOff } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { api } from '../../lib/api';
@@ -9,6 +9,7 @@ import toast from 'react-hot-toast';
 export default function Register() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     username: '',
     email: '',
@@ -39,7 +40,7 @@ export default function Register() {
         <div className="flex flex-col items-center mb-8">
           <Gamepad2 className="w-12 h-12 text-primary mb-2" />
           <h1 className="text-3xl font-bold text-white tracking-tight">Criar Conta</h1>
-          <p className="text-zinc-400 mt-1">Junte-se a comunidade.</p>
+          <p className="text-zinc-400 mt-1">Junte-se à comunidade.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -66,14 +67,25 @@ export default function Register() {
           </div>
           <div className="space-y-2">
             <label className="text-sm font-medium text-zinc-300">Senha</label>
-            <Input 
-              type="password" 
-              placeholder="••••••••" 
-              required
-              minLength={8}
-              value={formData.password}
-              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-            />
+            <div className="relative">
+              <Input 
+                type={showPassword ? 'text' : 'password'} 
+                placeholder="••••••••" 
+                required
+                minLength={8}
+                value={formData.password}
+                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                className="pr-10"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-200 transition-colors"
+                tabIndex={-1}
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
             <p className="text-xs text-zinc-500">Mínimo de 8 caracteres.</p>
           </div>
           

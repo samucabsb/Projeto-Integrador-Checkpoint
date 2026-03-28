@@ -10,3 +10,11 @@ authRouter.post('/register', limiter, authController.register);
 authRouter.post('/login', limiter, authController.login);
 authRouter.post('/refresh', limiter, authController.refresh);
 authRouter.post('/logout', authenticateToken, authController.logout);
+
+// Profile management
+authRouter.get('/me', authenticateToken, authController.getMe);
+authRouter.put('/me', authenticateToken, authController.updateMe);
+
+// User discovery
+authRouter.get('/users', authenticateToken, authController.getAllUsers);
+

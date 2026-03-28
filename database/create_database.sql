@@ -6,6 +6,7 @@ CREATE TABLE "user" (
     username VARCHAR(100) UNIQUE NOT NULL,
     email VARCHAR(150) UNIQUE NOT NULL,
     password_hash VARCHAR(150) NOT NULL,
+    avatar_url VARCHAR(255),
     role VARCHAR(20) DEFAULT 'user',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -14,6 +15,7 @@ CREATE TABLE "user" (
 CREATE TABLE game (
     id SERIAL PRIMARY KEY,
     name VARCHAR(150) NOT NULL,
+    description TEXT,
     genre VARCHAR(100),
     release_date DATE,
     image_url VARCHAR(255),

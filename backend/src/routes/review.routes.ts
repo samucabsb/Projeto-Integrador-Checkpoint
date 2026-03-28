@@ -7,7 +7,9 @@ const reviewController = new ReviewController();
 
 reviewRouter.get('/', authenticateToken, reviewController.getAll);
 reviewRouter.get('/game/:id', authenticateToken, reviewController.getByGameId);
+reviewRouter.get('/user/:id', authenticateToken, reviewController.getByUserId);
 
 reviewRouter.post('/', authenticateToken, reviewController.create);
 reviewRouter.put('/:id', authenticateToken, reviewController.update);
 reviewRouter.delete('/:id', authenticateToken, reviewController.delete);
+

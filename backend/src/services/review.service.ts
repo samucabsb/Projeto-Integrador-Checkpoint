@@ -25,6 +25,10 @@ export class ReviewService {
     return await this.reviewRepo.findByGameId(gameId, limit, offset);
   }
 
+  async getByUserId(userId: number, limit: number, offset: number) {
+    return await this.reviewRepo.findByUserId(userId, limit, offset);
+  }
+
   async createReview(userId: number, data: CreateReviewInput) {
     const game = await this.gameRepo.findById(data.game_id);
     if (!game) {

@@ -22,11 +22,11 @@ export class GameService {
   }
 
   async createGame(data: CreateGameInput) {
-    // Conversão de data se existir
     const release_date = data.release_date ? new Date(data.release_date) : null;
     
     return await this.gameRepo.create({
       name: data.name,
+      description: data.description ?? null,
       genre: data.genre ?? null,
       image_url: data.image_url ?? null,
       release_date,
@@ -38,6 +38,7 @@ export class GameService {
 
     const updateData: any = {};
     if (data.name !== undefined) updateData.name = data.name;
+    if (data.description !== undefined) updateData.description = data.description;
     if (data.genre !== undefined) updateData.genre = data.genre;
     if (data.image_url !== undefined) updateData.image_url = data.image_url;
     if (data.release_date !== undefined) updateData.release_date = data.release_date ? new Date(data.release_date) : null;

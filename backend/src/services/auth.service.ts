@@ -66,6 +66,7 @@ export class AuthService {
         id: user.id,
         username: user.username,
         email: user.email,
+        avatar_url: user.avatar_url,
         role: user.role,
         created_at: user.created_at,
       },

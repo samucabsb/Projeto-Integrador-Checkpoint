@@ -5,7 +5,7 @@ import { GameTable } from '../types/database';
 export class GameRepository {
   async findAll(limit: number, offset: number) {
     return await db.selectFrom('game')
-      .select(['id', 'name', 'genre', 'release_date', 'image_url', 'created_at'])
+      .select(['id', 'name', 'description', 'genre', 'release_date', 'image_url', 'created_at'])
       .limit(limit)
       .offset(offset)
       .execute();
@@ -13,7 +13,7 @@ export class GameRepository {
 
   async findById(id: number) {
     return await db.selectFrom('game')
-      .select(['id', 'name', 'genre', 'release_date', 'image_url', 'created_at'])
+      .select(['id', 'name', 'description', 'genre', 'release_date', 'image_url', 'created_at'])
       .where('id', '=', id)
       .executeTakeFirst();
   }
@@ -21,7 +21,7 @@ export class GameRepository {
   async create(data: Insertable<GameTable>) {
     return await db.insertInto('game')
       .values(data)
-      .returning(['id', 'name', 'genre', 'release_date', 'image_url', 'created_at'])
+      .returning(['id', 'name', 'description', 'genre', 'release_date', 'image_url', 'created_at'])
       .executeTakeFirstOrThrow();
   }
 
@@ -29,7 +29,7 @@ export class GameRepository {
     return await db.updateTable('game')
       .set(data)
       .where('id', '=', id)
-      .returning(['id', 'name', 'genre', 'release_date', 'image_url', 'created_at'])
+      .returning(['id', 'name', 'description', 'genre', 'release_date', 'image_url', 'created_at'])
       .executeTakeFirstOrThrow();
   }
 
@@ -41,3 +41,4 @@ export class GameRepository {
     return !!deleted;
   }
 }
+

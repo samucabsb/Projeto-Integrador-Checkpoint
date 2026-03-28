@@ -12,6 +12,8 @@ import Feed from './pages/feed/Feed';
 import GameList from './pages/games/GameList';
 import GameDetails from './pages/games/GameDetails';
 import Profile from './pages/profile/Profile';
+import UsersPage from './pages/users/Users';
+import Admin from './pages/admin/Admin';
 
 // Guard para rotas protegidas
 const requireAuth = () => {
@@ -40,6 +42,8 @@ export default function App() {
           <Route path="games" element={<GameList />} />
           <Route path="games/:id" element={<GameDetails />} />
           <Route path="profile/:id" element={<Profile />} />
+          <Route path="users" element={<UsersPage />} />
+          <Route path="admin" element={<Admin />} />
         </Route>
       </Routes>
       <Toaster 

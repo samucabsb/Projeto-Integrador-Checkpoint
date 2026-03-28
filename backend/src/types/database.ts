@@ -16,6 +16,7 @@ export interface UserTable {
   username: string;
   email: string;
   password_hash: string;
+  avatar_url: string | null;
   role: Generated<string>;
   created_at: Generated<Date>;
   updated_at: Generated<Date>;
@@ -24,6 +25,7 @@ export interface UserTable {
 export interface GameTable {
   id: Generated<number>;
   name: string;
+  description: string | null;
   genre: string | null;
   release_date: Date | null;
   image_url: string | null;
