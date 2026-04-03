@@ -32,4 +32,25 @@ export class FeedController {
       next(err);
     }
   };
+
+  getUserActivity = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const actorId = parseInt(req.params.id, 10);
+      const querySchema = z.object({
+        limit: z.coerce.number().min(1).max(100).default(20),
+        offset: z.coerce.number().min(0).default(0),
+      });
+
+      const { limit, offset } = querySchema.parse(req.query);
+
+      const activity = await this.feedService.getUserActivity(actorId, limit, offset);
+
+      res.status(200).json({
+        data: activity,
+        error: null,
+      });
+    } catch (err) {
+      next(err);
+    }
+  };
 }

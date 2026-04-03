@@ -9,6 +9,7 @@ const gameController = new GameController();
 // Abertos / leitura (requer login para algumas ações, mas listagem de jogos na main route geral não precisa ser fechada total, porém a regra pode pedir)
 // Assume-se que requer token para TUDO (exceto auth), conforme Requisitos: "Algumas rotas exigem permissões de administrador."
 gameRouter.get('/', authenticateToken, gameController.getAll);
+gameRouter.get('/top', authenticateToken, gameController.getTopGames);
 gameRouter.get('/:id', authenticateToken, gameController.getById);
 
 // Rotas de Admin

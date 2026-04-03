@@ -21,14 +21,19 @@ export class ListRepository {
     
     const listIds = lists.map(l => l.id);
     const listGames = await db.selectFrom('list_games')
-      .select(['list_id', 'game_id'])
-      .where('list_id', 'in', listIds)
+      .innerJoin('game', 'game.id', 'list_games.game_id')
+      .select(['list_games.list_id', 'game.id as game_id', 'game.image_url'])
+      .where('list_games.list_id', 'in', listIds)
       .execute();
 
-    return lists.map(list => ({
-      ...list,
-      game_ids: listGames.filter(lg => lg.list_id === list.id).map(lg => lg.game_id)
-    }));
+    return lists.map(list => {
+      const listGamesForThis = listGames.filter(lg => lg.list_id === list.id);
+      return {
+        ...list,
+        game_ids: listGamesForThis.map(lg => lg.game_id),
+        games: listGamesForThis.slice(0, 4).map(lg => ({ id: lg.game_id, image_url: lg.image_url }))
+      };
+    });
   }
 
   async findById(id: number) {
@@ -36,6 +41,22 @@ export class ListRepository {
       .select(['id', 'user_id', 'name', 'created_at'])
       .where('id', '=', id)
       .executeTakeFirst();
+  }
+
+  async getListDetails(id: number) {
+    const list = await this.findById(id);
+    if (!list) return null;
+
+    const games = await db.selectFrom('list_games')
+      .innerJoin('game', 'game.id', 'list_games.game_id')
+      .select(['game.id', 'game.name', 'game.image_url', 'game.release_date', 'game.genre'])
+      .where('list_games.list_id', '=', id)
+      .execute();
+
+    return {
+      ...list,
+      games
+    };
   }
 
   async create(data: Insertable<ListTable>) {

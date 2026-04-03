@@ -6,6 +6,7 @@ export const listRouter = Router();
 const listController = new ListController();
 
 listRouter.get('/user/:id', authenticateToken, listController.getByUser);
+listRouter.get('/:id', authenticateToken, listController.getListById);
 
 listRouter.post('/', authenticateToken, listController.create);
 listRouter.put('/:id', authenticateToken, listController.update);

@@ -1,5 +1,5 @@
 import { FollowRepository } from '../repositories/follow.repository';
-import { feedQueue } from '../config/bullmq';
+import { feedQueue, notificationQueue } from '../config/bullmq';
 import { AppError } from '../utils/errors';
 import { UserRepository } from '../repositories/user.repository';
 
@@ -30,6 +30,13 @@ export class FollowService {
         reference_id: followingId,
         target_user_id: followingId,
       }, { jobId: `follow-${followerId}-${followingId}` });
+
+      // Notificar o usuário seguido
+      await notificationQueue.add('new-follower', {
+        user_id: followingId,
+        type: 'follow',
+        reference_id: followerId,
+      }, { jobId: `notif-follow-${followerId}-${followingId}` });
 
       return { success: true };
     } catch (err: any) {

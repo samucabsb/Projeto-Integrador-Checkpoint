@@ -11,8 +11,21 @@ export class GameController {
 
   getAll = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { limit, offset } = paginationSchema.parse(req.query);
-      const games = await this.gameService.getAllGames(limit, offset);
+      const { limit, offset, search } = paginationSchema.parse(req.query);
+      const games = await this.gameService.getAllGames(limit, offset, search);
+
+      res.status(200).json({
+        data: games,
+        error: null,
+      });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  getTopGames = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const games = await this.gameService.getTopGames();
 
       res.status(200).json({
         data: games,

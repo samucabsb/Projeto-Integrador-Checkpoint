@@ -28,6 +28,21 @@ export class ListController {
     }
   };
 
+  getListById = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const id = parseInt(req.params.id, 10);
+      if (isNaN(id)) throw new AppError('ID inválido', 'BAD_REQUEST', 400);
+
+      const list = await this.listService.getListDetails(id);
+      res.status(200).json({
+        data: list,
+        error: null,
+      });
+    } catch (err) {
+      next(err);
+    }
+  };
+
   create = async (req: AuthRequest, res: Response, next: NextFunction) => {
     try {
       if (!req.user) throw new AppError('Não autorizado', 'UNAUTHORIZED', 401);

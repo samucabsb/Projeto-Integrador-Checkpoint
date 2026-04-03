@@ -9,7 +9,10 @@ import { reviewRouter } from './routes/review.routes';
 import { listRouter } from './routes/list.routes';
 import { followRouter } from './routes/follow.routes';
 import { feedRouter } from './routes/feed.routes';
+import { notificationRouter } from './routes/notification.routes';
 import { limiter } from './middlewares/rateLimiter.middleware';
+import { uploadRouter } from './routes/upload.routes';
+import path from 'path';
 import './workers/feed.worker';
 import './workers/notification.worker';
 
@@ -33,6 +36,9 @@ app.use('/reviews', reviewRouter);
 app.use('/lists', listRouter);
 app.use('/follows', followRouter);
 app.use('/feed', feedRouter);
+app.use('/notifications', notificationRouter);
+app.use('/upload', uploadRouter);
+app.use('/uploads', express.static(path.join(__dirname, '../public/uploads')));
 
 // 404
 app.use((req, res) => {

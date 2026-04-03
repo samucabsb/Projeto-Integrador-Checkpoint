@@ -14,6 +14,10 @@ import GameDetails from './pages/games/GameDetails';
 import Profile from './pages/profile/Profile';
 import UsersPage from './pages/users/Users';
 import Admin from './pages/admin/Admin';
+import Lists from './pages/lists/Lists';
+import ListDetails from './pages/lists/ListDetails';
+import ProfileConnections from './pages/profile/ProfileConnections';
+import Ranking from './pages/games/Ranking';
 
 // Guard para rotas protegidas
 const requireAuth = () => {
@@ -41,7 +45,12 @@ export default function App() {
           <Route index element={<Feed />} />
           <Route path="games" element={<GameList />} />
           <Route path="games/:id" element={<GameDetails />} />
+          <Route path="ranking" element={<Ranking />} />
+          <Route path="lists" element={<Lists />} />
+          <Route path="lists/:id" element={<ListDetails />} />
           <Route path="profile/:id" element={<Profile />} />
+          <Route path="profile/:id/followers" element={<ProfileConnections />} />
+          <Route path="profile/:id/following" element={<ProfileConnections />} />
           <Route path="users" element={<UsersPage />} />
           <Route path="admin" element={<Admin />} />
         </Route>

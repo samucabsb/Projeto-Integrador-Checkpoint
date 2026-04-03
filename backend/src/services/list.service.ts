@@ -16,6 +16,12 @@ export class ListService {
     return await this.listRepo.findByUserId(userId, limit, offset);
   }
 
+  async getListDetails(listId: number) {
+    const list = await this.listRepo.getListDetails(listId);
+    if (!list) throw new AppError('Lista não encontrada', 'NOT_FOUND', 404);
+    return list;
+  }
+
   async createList(userId: number, data: CreateListInput) {
     const list = await this.listRepo.create({
       user_id: userId,

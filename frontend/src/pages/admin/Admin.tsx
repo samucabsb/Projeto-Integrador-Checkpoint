@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../lib/api';
-import { Shield, Plus, Trash2, Loader2, Gamepad2 } from 'lucide-react';
+import { Shield, Plus, Trash2, Loader2, Gamepad2, Upload } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { useAuth } from '../../lib/useAuth';
@@ -13,6 +13,7 @@ export default function Admin() {
   const queryClient = useQueryClient();
   
   const [showForm, setShowForm] = useState(false);
+  const [file, setFile] = useState<File | null>(null);
   const [formData, setFormData] = useState({
     name: '',
     description: '',
@@ -36,11 +37,24 @@ export default function Admin() {
 
   const createGame = useMutation({
     mutationFn: async (data: typeof formData) => {
+      let imageUrl = data.image_url;
+
+      // Handle file upload if present
+      if (file) {
+        const uploadData = new FormData();
+        uploadData.append('image', file);
+        const uploadRes = await api.post('/upload', uploadData, {
+          headers: { 'Content-Type': 'multipart/form-data' }
+        });
+        imageUrl = uploadRes.data.data.url;
+      }
+
       const payload: any = { name: data.name };
       if (data.description) payload.description = data.description;
       if (data.genre) payload.genre = data.genre;
       if (data.release_date) payload.release_date = data.release_date;
-      if (data.image_url) payload.image_url = data.image_url;
+      if (imageUrl) payload.image_url = imageUrl;
+      
       const res = await api.post('/games', payload);
       return res.data.data;
     },
@@ -48,10 +62,13 @@ export default function Admin() {
       toast.success('Jogo adicionado com sucesso!');
       queryClient.invalidateQueries({ queryKey: ['games'] });
       setFormData({ name: '', description: '', genre: '', release_date: '', image_url: '' });
+      setFile(null);
       setShowForm(false);
     },
     onError: (err: any) => {
-      toast.error(err.response?.data?.error?.message || 'Erro ao adicionar jogo');
+      console.error('Create Game Error:', err);
+      const msg = err.response?.data?.error?.message || err.message || 'Erro ao adicionar jogo';
+      toast.error(`Falha: ${msg}`);
     }
   });
 
@@ -125,13 +142,58 @@ export default function Admin() {
                 onChange={(e) => setFormData({ ...formData, release_date: e.target.value })}
               />
             </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-zinc-300">URL da Imagem</label>
-              <Input
-                placeholder="https://..."
-                value={formData.image_url}
-                onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
-              />
+            <div className="space-y-2 sm:col-span-2">
+              <label className="text-sm font-medium text-zinc-300">Capa do Jogo</label>
+              <div className="flex gap-4 items-start">
+                <div className="flex-1 space-y-2">
+                  <div className="flex gap-2">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      className="gap-2 relative overflow-hidden"
+                      onClick={() => document.getElementById('file-upload')?.click()}
+                    >
+                      <Upload className="w-4 h-4" /> Escolher do Computador
+                      <input 
+                        id="file-upload" 
+                        type="file" 
+                        className="hidden" 
+                        accept="image/*"
+                        onChange={(e) => {
+                          const f = e.target.files?.[0];
+                          if (f) {
+                            setFile(f);
+                            setFormData({ ...formData, image_url: f.name });
+                          }
+                        }}
+                      />
+                    </Button>
+                    <span className="text-xs text-zinc-500 self-center">ou</span>
+                  </div>
+                  <Input
+                    placeholder="Cole uma URL da internet..."
+                    value={formData.image_url}
+                    disabled={!!file}
+                    onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
+                  />
+                  {file && (
+                    <div className="text-xs text-primary flex items-center gap-1">
+                      Arquivo selecionado: {file.name} 
+                      <button type="button" onClick={() => { setFile(null); setFormData({...formData, image_url: ''}); }} className="text-red-500 hover:text-red-400 font-bold ml-1">Remover</button>
+                    </div>
+                  )}
+                </div>
+                <div className="w-20 h-28 bg-zinc-800 rounded-lg overflow-hidden shrink-0 border border-white/5 flex items-center justify-center">
+                   {file ? (
+                     <img src={URL.createObjectURL(file)} alt="Preview" className="w-full h-full object-cover" />
+                   ) : formData.image_url && formData.image_url.startsWith('http') ? (
+                     <img src={formData.image_url} alt="Preview" className="w-full h-full object-cover" />
+                   ) : (
+                     <Gamepad2 className="w-8 h-8 text-zinc-600" />
+                   )}
+                </div>
+              </div>
             </div>
           </div>
           <div className="space-y-2">

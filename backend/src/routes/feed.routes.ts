@@ -6,3 +6,4 @@ export const feedRouter = Router();
 const feedController = new FeedController();
 
 feedRouter.get('/', authenticateToken, feedController.getFeed);
+feedRouter.get('/user/:id', authenticateToken, feedController.getUserActivity);

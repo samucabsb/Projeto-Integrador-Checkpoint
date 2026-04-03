@@ -1,6 +1,6 @@
 import { ReviewRepository } from '../repositories/review.repository';
 import { GameRepository } from '../repositories/game.repository';
-import { feedQueue } from '../config/bullmq';
+import { feedQueue, notificationQueue } from '../config/bullmq';
 import { CreateReviewInput, UpdateReviewInput } from '../schemas/review.schema';
 import { AppError } from '../utils/errors';
 
@@ -90,6 +90,34 @@ export class ReviewService {
       throw new AppError('Falha ao excluir avaliação', 'INTERNAL_SERVER_ERROR', 500);
     }
 
+    return { success: true };
+  }
+
+  async likeReview(userId: number, reviewId: number) {
+    const review = await this.reviewRepo.findById(reviewId);
+    if (!review) throw new AppError('Avaliação não encontrada', 'NOT_FOUND', 404);
+
+    try {
+      await this.reviewRepo.likeReview(userId, reviewId);
+      
+      // Notificar o autor da avaliação
+      if (review.user_id !== userId) {
+        await notificationQueue.add('review-like', {
+          user_id: review.user_id,
+          type: 'like',
+          reference_id: reviewId,
+        }, { jobId: `notif-like-${userId}-${reviewId}` });
+      }
+
+      return { success: true };
+    } catch (err: any) {
+      if (err.code === '23505') return { success: true }; // Already liked
+      throw err;
+    }
+  }
+
+  async unlikeReview(userId: number, reviewId: number) {
+    await this.reviewRepo.unlikeReview(userId, reviewId);
     return { success: true };
   }
 }

@@ -111,4 +111,30 @@ export class ReviewController {
       next(err);
     }
   };
+
+  like = async (req: AuthRequest, res: Response, next: NextFunction) => {
+    try {
+      if (!req.user) throw new AppError('Não autorizado', 'UNAUTHORIZED', 401);
+      const id = parseInt(req.params.id, 10);
+      if (isNaN(id)) throw new AppError('ID inválido', 'BAD_REQUEST', 400);
+
+      const result = await this.reviewService.likeReview(req.user.id, id);
+      res.status(200).json({ data: result, error: null });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  unlike = async (req: AuthRequest, res: Response, next: NextFunction) => {
+    try {
+      if (!req.user) throw new AppError('Não autorizado', 'UNAUTHORIZED', 401);
+      const id = parseInt(req.params.id, 10);
+      if (isNaN(id)) throw new AppError('ID inválido', 'BAD_REQUEST', 400);
+
+      const result = await this.reviewService.unlikeReview(req.user.id, id);
+      res.status(200).json({ data: result, error: null });
+    } catch (err) {
+      next(err);
+    }
+  };
 }

@@ -12,16 +12,18 @@
   "dependencies": {
     "@tanstack/react-query": "^5.50.1",
     "axios": "^1.7.2",
+    "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
+    "date-fns": "^3.6.0",
+    "framer-motion": "^12.38.0",
     "lucide-react": "^0.400.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-hot-toast": "^2.4.1",
     "react-router-dom": "^6.24.1",
-    "tailwind-merge": "^2.3.0",
-    "zod": "^3.23.8",
-    "class-variance-authority": "^0.7.0",
-    "date-fns": "^3.6.0",
-    "react-hot-toast": "^2.4.1"
+    "tailwind-merge": "^2.6.1",
+    "use-debounce": "^10.1.1",
+    "zod": "^3.23.8"
   },
   "devDependencies": {
     "@types/react": "^18.3.3",

@@ -9,6 +9,7 @@ export interface Database {
   follow: FollowTable;
   notification: NotificationTable;
   feed: FeedTable;
+  review_like: ReviewLikeTable;
 }
 
 export interface UserTable {
@@ -74,5 +75,11 @@ export interface FeedTable {
   actor_id: number;
   type: string;
   reference_id: number | null;
+  created_at: Generated<Date>;
+}
+
+export interface ReviewLikeTable {
+  user_id: number;
+  review_id: number;
   created_at: Generated<Date>;
 }

@@ -7,18 +7,26 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+        heading: ['Poppins', 'sans-serif'],
+      },
       colors: {
-        background: '#09090b',
-        foreground: '#fafafa',
+        background: '#04060c', // Dark blue/black slate
+        foreground: '#f8fafc',
         primary: {
-          DEFAULT: '#6d28d9',
-          foreground: '#f8fafc',
+          DEFAULT: '#22c55e', // Neon Green
+          foreground: '#000000',
+        },
+        secondary: {
+          DEFAULT: '#3b82f6', // Neon Blue
+          foreground: '#ffffff',
         },
         card: {
-          DEFAULT: '#18181b',
-          foreground: '#fafafa',
+          DEFAULT: '#0a0d14', // Slightly lighter than background
+          foreground: '#f8fafc',
         },
-        border: '#27272a',
+        border: '#1e293b',
       }
     },
   },

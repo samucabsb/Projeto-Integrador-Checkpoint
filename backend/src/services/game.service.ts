@@ -9,8 +9,12 @@ export class GameService {
     this.gameRepo = new GameRepository();
   }
 
-  async getAllGames(limit: number, offset: number) {
-    return await this.gameRepo.findAll(limit, offset);
+  async getAllGames(limit: number, offset: number, search?: string) {
+    return await this.gameRepo.findAll(limit, offset, search);
+  }
+
+  async getTopGames() {
+    return await this.gameRepo.getTopGames(15);
   }
 
   async getGameById(id: number) {

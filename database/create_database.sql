@@ -78,6 +78,19 @@ CREATE INDEX idx_feed_user_id ON feed(user_id);
 CREATE INDEX idx_notification_user_id ON notification(user_id);
 CREATE INDEX idx_feed_created_at ON feed(created_at DESC);
 
+-- Novos index e tables para fase final
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+CREATE INDEX idx_game_name_search ON game USING gin (name gin_trgm_ops);
+
+CREATE INDEX idx_feed_user_created ON feed(user_id, created_at DESC);
+
+CREATE TABLE review_like (
+    user_id INT REFERENCES "user"(id) ON DELETE CASCADE,
+    review_id INT REFERENCES review(id) ON DELETE CASCADE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, review_id)
+);
+
 -- Seed Inicial
 -- Admin user (senha: admin123, hash gerado com bcrypt round 10)
 INSERT INTO "user" (username, email, password_hash, role) 

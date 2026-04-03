@@ -10,4 +10,8 @@ export class FeedService {
   async getFeed(userId: number, limit: number, offset: number) {
     return await this.feedRepo.getFeed(userId, limit, offset);
   }
+
+  async getUserActivity(actorId: number, limit: number, offset: number) {
+    return await this.feedRepo.getUserActivity(actorId, limit, offset);
+  }
 }
